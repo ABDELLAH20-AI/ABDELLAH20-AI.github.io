@@ -104,8 +104,8 @@ const io = new IntersectionObserver(entries => {
 document.querySelectorAll("section").forEach(s => io.observe(s));
 
 /* ---------- Interactive terminals ---------- */
-const sections = ["about", "engineering", "projects", "career", "ppp", "mobility", "life", "contact"];
-const aliases = { education: "engineering", skills: "engineering", experience: "career", reflection: "ppp", career_plan: "ppp", ppp_career_project: "ppp" };
+const sections = ["about", "engineering", "projects", "ppp", "mobility", "life", "contact"];
+const aliases = { education: "engineering", skills: "engineering", experience: "ppp", career: "ppp", reflection: "ppp", career_plan: "ppp", ppp_career_project: "ppp" };
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch { return null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch {} },

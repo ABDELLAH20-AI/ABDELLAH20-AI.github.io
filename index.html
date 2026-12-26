@@ -23,7 +23,6 @@
       <a href="#about">./about</a>
       <a href="#engineering">./engineering</a>
       <a href="#projects">./projects</a>
-      <a href="#career">./career</a>
       <a href="#ppp">./ppp</a>
       <a href="#mobility">./mobility</a>
       <a href="#life">./life</a>
@@ -133,7 +132,7 @@
       </div>
       <div class="tags">
         <span>adaptability</span><span>teamwork</span><span>time-management</span>
-        <span>communication</span><span>rigour</span><span>git</span><span>virtualbox</span>
+        <span>communication</span><span>rigour</span><span>ospf</span><span>bgp</span><span>vlan</span><span>wireguard</span><span>git</span><span>virtualbox</span>
       </div>
     </section>
 
@@ -142,31 +141,33 @@
       <h2><span class="prompt">$</span> find ./projects -type f</h2>
       <div class="grid two">
         <article class="card">
-          <p class="file">01_minishell.c <span class="badge">done</span></p>
+          <p class="file">01_minishell.c <span class="badge">solo</span></p>
           <h3>Minishell in C</h3>
-          <p>A small Unix shell written in C. It reads a command line, runs programs in child
-          processes with <code>fork</code> and <code>exec</code>, and handles pipes, redirections,
-          built-in commands and signals. It taught me how an operating system really runs programs.</p>
-          <p class="meta">#c #unix #processes #systems</p>
+          <p>A Unix shell written on my own in C: pipes, redirections, signals, background jobs and
+          mutual exclusion between tasks.</p>
+          <p class="meta">#c #unix #processes #signals</p>
         </article>
         <article class="card">
-          <p class="file">02_router_simulation.adb <span class="badge">done</span></p>
+          <p class="file">02_router_simulation.adb <span class="badge">team</span></p>
           <h3>Router simulation in Ada</h3>
-          <p>A program that simulates how a router forwards packets: it reads a routing table, picks
-          the best route for each destination address (longest prefix match), and speeds this up
-          with a route cache. A good exercise in data structures and in how IP routing works.</p>
+          <p>A router that forwards packets with a routing table, network masks and a route cache.
+          We implemented every cache policy and compared their performance.</p>
           <p class="meta">#ada #routing #algorithms</p>
         </article>
         <article class="card">
-          <p class="file">03_network_interconnection.yml <span class="badge">done</span></p>
-          <h3>Network interconnection with Docker &amp; Kathara</h3>
-          <p>Built and configured a multi-network topology in Kathara, where each router and host is a
-          Docker container: IP addressing, routing between subnets, and services running on the
-          machines. Close to how virtual networks are built in the cloud.</p>
-          <p class="meta">#docker #kathara #networking #containers</p>
+          <p class="file">03_isp_network.lab <span class="badge">team</span></p>
+          <h3>ISP and company network with Docker &amp; Kathara</h3>
+          <p>Designed, for Kathara (Docker containers), an internet provider with 3 routers (OSPF inside,
+          eBGP to two other providers) and a two-site company network: 6 VLANs, firewall, DMZ and
+          WireGuard VPN. Planned services: DNS, DHCP, LDAP/RADIUS, Asterisk and Nextcloud.</p>
+          <a class="diagram" href="assets/kathara_architecture.jpg" target="_blank" rel="noopener">
+            <img src="assets/kathara_architecture.jpg" alt="Network architecture diagram of AS 65013 NovaNet and the NovaTech company" loading="lazy" width="2000" height="1460">
+            <span class="dim">// click to open the architecture diagram</span>
+          </a>
+          <p class="meta">#docker #kathara #ospf #bgp #vlan #vpn</p>
         </article>
         <article class="card wip">
-          <p class="file">04_sshguard-lite.sh <span class="badge badge-wip">in progress, from Jan 2027</span></p>
+          <p class="file">04_sshguard-lite.sh <span class="badge badge-wip">solo · from Jan 2027</span></p>
           <h3>sshguard-lite: SSH brute-force detection in Bash</h3>
           <p>A command-line tool that reads SSH logs, spots IP addresses with too many failed logins in
           a short time, writes a report (IP, attempts, targeted users, start and end time) and can
@@ -180,36 +181,6 @@
         </article>
       </div>
       <p class="dim note-after">// Other academic projects: microbe-spread simulation in Java, data analysis in Python.</p>
-    </section>
-
-    <!-- CAREER DEVELOPMENT -->
-    <section id="career">
-      <h2><span class="prompt">$</span> history | grep work</h2>
-      <div class="timeline">
-        <!-- EDIT: add dates for each job -->
-        <div class="entry">
-          <div class="date">[dates]</div>
-          <h3>Front-desk employee</h3>
-          <p class="dim">Basic-Fit, Toulouse</p>
-          <p>Welcomed and guided members, handled sign-ups and requests, and kept a professional
-          environment.</p>
-        </div>
-        <div class="entry">
-          <div class="date">[dates]</div>
-          <h3>Call-centre agent</h3>
-          <p class="dim">Call centre, Morocco</p>
-          <p>Handled inbound and outbound calls, solved customer requests quickly, and learned to
-          communicate professionally under pressure.</p>
-        </div>
-      </div>
-      <div class="window">
-        <div class="window-bar"><span></span><span></span><span></span> what_i_learned.txt</div>
-        <div class="window-body">
-          <p>These jobs taught me to listen to a need, answer quickly and talk clearly with people,
-          even under pressure. The same qualities matter when you run production
-          infrastructure: an outage is handled calmly, step by step, and explained clearly to users.</p>
-        </div>
-      </div>
     </section>
 
     <!-- PPP CAREER PROJECT -->
@@ -244,7 +215,7 @@
           <p><a href="https://freehire.me/jobs/stage-ingenieur-devops-cloud-etude-et-integration-d-un-socle-d-echange-de-donnees-aeronautiques-swim-f-h-thales-es3qimaz" target="_blank" rel="noopener">Thales, DevOps / Cloud internship (SWIM), Toulouse</a><br><span class="dim">offer R0344404</span></p></div>
         <div class="doc"><p class="file">ppp_slides.pdf</p><h3>PPP presentation (jury)</h3><p class="dim">coming soon</p></div>
         <div class="doc"><p class="file">mentor_interviews/</p><h3>Mentor interview reports</h3><p class="dim">coming soon</p></div>
-        <div class="doc"><p class="file">internship_reports/</p><h3>Internship reports</h3><p class="dim">coming soon</p></div>
+        <div class="doc"><p class="file">internship_reports/</p><h3>Internship reports</h3><p class="dim">none yet: I am looking for my first internship, from late April 2027</p></div>
       </div>
     </section>
 
@@ -274,16 +245,16 @@
         <div class="window">
           <div class="window-bar"><span></span><span></span><span></span> engagement.txt</div>
           <div class="window-body">
-            <!-- EDIT: clubs, associations, volunteering, CSR actions -->
-            <p><strong>Sustainability &amp; civic engagement</strong></p>
-            <p>[Clubs, associations, volunteering or CSR actions you take part in.]</p>
+<p><strong>Sustainability &amp; civic engagement</strong></p>
+            <p>Volunteer at the <strong>Restos du Cœur</strong>, a French charity that gives food and
+            support to people in need.</p>
           </div>
         </div>
         <div class="window">
           <div class="window-bar"><span></span><span></span><span></span> hobbies.txt</div>
           <div class="window-body">
             <p><strong>Sport &amp; other activities</strong></p>
-            <p>Sport [which one?], technology and building my own home lab, and team activities.</p>
+            <p><strong>Table tennis</strong> and <strong>football</strong>, plus technology and building my own home lab.</p>
           </div>
         </div>
       </div>

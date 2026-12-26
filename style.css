@@ -237,3 +237,7 @@ h3.sub { margin: 28px 0 14px; color: var(--green-dim); font-weight: 400; }
 .kv li { display: grid; grid-template-columns: 130px 1fr; gap: 12px; }
 @media (max-width: 500px) { .kv li { grid-template-columns: 1fr; gap: 0; margin-bottom: 6px; } }
 .lang-grid > p { margin: 0 !important; }
+
+.diagram { display: block; margin-top: 12px; text-decoration: none; }
+.diagram img { width: 100%; height: auto; display: block; border: 1px solid var(--green-dim); background: #fff; }
+.diagram span { display: block; font-size: 12px; margin-top: 4px; }
