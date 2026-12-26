@@ -7,7 +7,7 @@ const CONFIG = {
     "DevOps & automation fan",
     "Linux, Docker, Bash",
   ],
-  email: "abdellahettaouil15@gmail.com",
+  email: "abdellah.ettaouil@etu.inp-n7.fr",
   linkedin: "https://www.linkedin.com/in/abdellah-ettaouil-609459386/",
   github: "https://github.com/ABDELLAH20-AI",
 };
