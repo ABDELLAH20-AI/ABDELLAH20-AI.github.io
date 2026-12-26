@@ -1,6 +1,6 @@
 # Abdellah Ettaouil's ePortfolio (hacker theme)
 
-A static ePortfolio for the Career & Management course (ENSEEIHT, Networks). Plain HTML, CSS and JavaScript, no build step, ready for GitHub Pages.
+A static ePortfolio for the Career & Management (CAM) course at ENSEEIHT, oriented towards cloud and DevOps, with a PPP Career Project tab. Plain HTML, CSS and JavaScript, no build step, ready for GitHub Pages.
 
 Features: boot screen, matrix rain background, typing effect, glitch title, animated skill bars, section headings and terminal windows that type themselves out when you scroll to them (click a window to skip), and an interactive terminal at the bottom. Commands include `help`, `ls`, `cat`, `cd`, `nmap`, `ping`, `neofetch`, `theme amber`, `matrix`, `hack`, and a 3-level beginner CTF (`ctf`, `submit flag{...}`, `base64 -d`, `rot13`). The third flag is hidden in an HTML comment in `index.html`.
 
@@ -10,14 +10,15 @@ Features: boot screen, matrix rain background, typing effect, glitch title, anim
 index.html      all page content (look for <!-- EDIT --> comments)
 style.css       theme and layout
 script.js       effects and terminal; edit the CONFIG block at the top
-assets/cv.pdf   your CV (add it when ready, see below)
+assets/        profile photo
+docs/          CVs and cover letters linked from the PPP tab (no phone number or home address)
 ```
 
 ## Edit your content
 
 1. Open `index.html` and replace every `[text in brackets]` and each block marked `<!-- EDIT -->`.
 2. In `script.js`, update `CONFIG` (name, typing roles, email, LinkedIn).
-3. When your CV is ready, save it as `assets/cv.pdf`. Then in `index.html` swap the `[ CV: coming soon ]` span for `<a class="btn btn-alt" href="assets/cv.pdf" download>[ download CV ]</a>`, and in `script.js` change the `cv` command back to `location.href = "assets/cv.pdf"`.
+3. To add a PPP document (slides, mentor interview report, internship report), put the PDF in `docs/` and replace its `coming soon` line in the `#ppp` section of `index.html` with a link.
 4. Preview locally by opening `index.html` in a browser.
 
 ## Deploy on GitHub Pages

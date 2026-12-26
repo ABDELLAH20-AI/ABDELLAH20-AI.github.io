@@ -211,3 +211,29 @@ footer { text-align: center; padding: 60px 24px 30px; font-size: 13px; color: va
   * { animation: none !important; transition: none !important; }
   #matrix { display: none; }
 }
+
+/* v3: about photo, badges, roadmap, PPP documents */
+.about-grid { display: grid; grid-template-columns: 240px 1fr; gap: 24px; align-items: start; }
+.avatar { width: 100%; height: auto; border: 1px solid var(--green-dim); filter: saturate(0.85); box-shadow: 0 0 18px rgba(51, 255, 102, 0.15); }
+.persona { margin-top: 14px; padding-left: 12px; border-left: 2px solid var(--cyan); }
+.persona em { color: var(--text); }
+.lang-grid { margin-top: 16px; }
+.skills-grid { margin-top: 30px; }
+.badge { float: right; font-size: 11px; padding: 0 6px; border: 1px solid var(--green-dim); color: var(--green); }
+.badge-wip { border-color: var(--cyan); color: var(--cyan); }
+.card.wip { border-style: dashed; }
+.roadmap { list-style: none; margin-top: 10px; font-size: 13px; }
+.roadmap li { display: flex; gap: 8px; margin-top: 4px; }
+.roadmap li span { color: var(--cyan); }
+.roadmap li span::before { content: "["; } .roadmap li span::after { content: "]"; }
+.note-after { margin-top: 16px; font-size: 13px; }
+h3.sub { margin: 28px 0 14px; color: var(--green-dim); font-weight: 400; }
+.doc { border: 1px dashed var(--green-dim); padding: 14px; background: var(--panel); }
+.doc.ready { border-style: solid; border-color: var(--green); }
+.doc .file { color: var(--cyan); font-size: 12px; }
+.doc h3 { font-size: 15px; margin: 4px 0; }
+@media (max-width: 800px) { .about-grid { grid-template-columns: 1fr; } .avatar { max-width: 220px; } }
+
+.kv li { display: grid; grid-template-columns: 130px 1fr; gap: 12px; }
+@media (max-width: 500px) { .kv li { grid-template-columns: 1fr; gap: 0; margin-bottom: 6px; } }
+.lang-grid > p { margin: 0 !important; }

@@ -2,10 +2,10 @@
 const CONFIG = {
   name: "Abdellah",
   roles: [
-    "Networking student @ ENSEEIHT",
-    "Future ethical hacker",
-    "CTF player",
-    "Cybersecurity enthusiast",
+    "Engineering student @ ENSEEIHT",
+    "Future cloud engineer",
+    "DevOps & automation fan",
+    "Linux, Docker, Bash",
   ],
   email: "abdellahettaouil15@gmail.com",
   linkedin: "https://www.linkedin.com/in/abdellah-ettaouil-609459386/",
@@ -20,7 +20,7 @@ const bootLines = [
   "[ OK ] Initialising secure shell...",
   "[ OK ] Loading profile: " + CONFIG.name.toLowerCase(),
   "[ OK ] Decrypting portfolio data...",
-  "[ OK ] Mounting /education /skills /projects",
+  "[ OK ] Mounting /engineering /projects /ppp",
   "[ OK ] Access granted. Welcome.",
 ];
 const boot = document.getElementById("boot");
@@ -104,8 +104,8 @@ const io = new IntersectionObserver(entries => {
 document.querySelectorAll("section").forEach(s => io.observe(s));
 
 /* ---------- Interactive terminals ---------- */
-const sections = ["about", "education", "skills", "projects", "experience", "reflection", "contact"];
-const aliases = { career_plan: "reflection", "career_plan.txt": "reflection" };
+const sections = ["about", "engineering", "projects", "career", "ppp", "mobility", "life", "contact"];
+const aliases = { education: "engineering", skills: "engineering", experience: "career", reflection: "ppp", career_plan: "ppp", ppp_career_project: "ppp" };
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch { return null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch {} },
@@ -178,8 +178,8 @@ const commands = {
     });
   },
   projects: (a, t) => t.print([...document.querySelectorAll("#projects .card h3")].map((h, i) => `${i + 1}. ${h.textContent}`).join("\n")),
-  cv: (a, t) => t.print("cv.pdf: coming soon. Meanwhile, type 'contact' or 'hire'."),
-  hire: (a, t) => t.print("Looking for:\n  - Internship, 2 months minimum, from late April 2027\n  - Alternance (work-study) for 2027-2028\nFields: cybersecurity, SOC, network security, pentest\n\nType 'contact' to reach me."),
+  cv: (a, t) => { t.print("opening CV (English) ..."); window.open("docs/CV_Abdellah_Ettaouil_Cloud_EN.pdf", "_blank"); },
+  hire: (a, t) => t.print("Looking for:\n  - Internship, 2 months minimum, from late April 2027\n  - Alternance (work-study) for 2027-2028\nFields: cloud, DevOps, infrastructure, networks\n\nType 'contact' to reach me."),
   contact: (a, t) => t.print(`email:    ${CONFIG.email}\nlinkedin: ${CONFIG.linkedin}\ngithub:   ${CONFIG.github}`),
   date: (a, t) => t.print(new Date().toString()),
   echo: (a, t) => t.print(a),
@@ -189,12 +189,12 @@ const commands = {
   neofetch: (a, t) => t.print(
     "   ___     abdellah@enseeiht\n" +
     "  /   \\    -----------------\n" +
-    " | 0 0 |   OS: AbdellahOS 2.0 (hacker edition)\n" +
+    " | 0 0 |   OS: AbdellahOS 3.0 (cloud edition)\n" +
     " |  ^  |   School: ENSEEIHT, Toulouse INP\n" +
-    " | '-' |   Major: Networks (Réseaux), year 2\n" +
+    " | '-' |   Major: CS & Telecom, networks\n" +
     "           Prev: CPGE Al Qalam\n" +
-    "           Langs: Python, Java, C, Ada\n" +
-    "  \\___/    Goal: ethical hacker\n" +
+    "           Stack: Linux, Docker, Bash, C, Ada\n" +
+    "  \\___/    Goal: cloud / DevOps engineer\n" +
     "           Shell: portfolio-sh\n" +
     `           CTF progress: ${ctfLevel()}/${CTF.length}\n` +
     "           Coffee: critical levels"),
@@ -220,7 +220,7 @@ const commands = {
       t.print("[" + "█".repeat(20) + "] 100%");
     }
     await sleep(300);
-    t.print("Just kidding. Real ethical hackers only test systems they have permission to test. Type 'ctf' for a legal challenge.", "ok");
+    t.print("Just kidding. Real engineers only test systems they have permission to test. Type 'ctf' for a legal challenge.", "ok");
   },
   ctf: (a, t) => {
     const lvl = ctfLevel();
