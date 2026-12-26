@@ -142,7 +142,7 @@ const ctfLevel = () => Number(store.get("ctf") || 0);
 const commands = {
   help: (a, t) => t.print(
     "General:   help, whoami, ls, cd <dir>, cat <file>, pwd, clear, history, echo, date\n" +
-    "Portfolio: hire, contact, skills, projects, cv, neofetch\n" +
+    "Portfolio: hire, contact, skills, projects, cv, slides, neofetch\n" +
     "Hacking:   nmap [host], ping [host], hack, ctf, submit <flag>, base64 -d <text>, rot13 <text>\n" +
     "Fun:       matrix (toggle rain), theme <green|amber|cyan>, sudo, exit\n" +
     "Tip: use the up/down arrows for history and Tab to autocomplete."),
@@ -179,6 +179,7 @@ const commands = {
   },
   projects: (a, t) => t.print([...document.querySelectorAll("#projects .card h3")].map((h, i) => `${i + 1}. ${h.textContent}`).join("\n")),
   cv: (a, t) => { t.print("opening CV (English) ..."); window.open("docs/CV_Abdellah_Ettaouil_Cloud_EN.pdf", "_blank"); },
+  slides: (a, t) => { t.print("opening PPP presentation ..."); window.open("docs/Presentation_PPP_Abdellah_Ettaouil.pdf", "_blank"); },
   hire: (a, t) => t.print("Looking for:\n  - Internship, 2 months minimum, from late April 2027\n  - Alternance (work-study) for 2027-2028\nFields: cloud, DevOps, infrastructure, networks\n\nType 'contact' to reach me."),
   contact: (a, t) => t.print(`email:    ${CONFIG.email}\nlinkedin: ${CONFIG.linkedin}\ngithub:   ${CONFIG.github}`),
   date: (a, t) => t.print(new Date().toString()),
