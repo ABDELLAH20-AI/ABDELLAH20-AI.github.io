@@ -2,7 +2,7 @@
 
 A static ePortfolio for the Career & Management (CAM) course at ENSEEIHT, oriented towards cloud and DevOps, with a PPP Career Project tab. Plain HTML, CSS and JavaScript, no build step, ready for GitHub Pages.
 
-Features: boot screen, matrix rain background, typing effect, glitch title, animated skill bars, section headings and terminal windows that type themselves out when you scroll to them (click a window to skip), and an interactive terminal at the bottom. Commands include `help`, `ls`, `cat`, `cd`, `nmap`, `ping`, `neofetch`, `theme amber`, `matrix`, `hack`, and a 3-level beginner CTF (`ctf`, `submit flag{...}`, `base64 -d`, `rot13`). The third flag is hidden in an HTML comment in `index.html`.
+Features: boot screen, background with drifting clouds (light sky theme), typing effect, animated skill bars, section headings and terminal windows that type themselves out when you scroll to them (click a window to skip), and an interactive terminal at the bottom. Commands include `help`, `ls`, `cat`, `cd`, `nmap`, `ping`, `neofetch`, `theme sunset`, `clouds`, `hack`, and a 3-level beginner CTF (`ctf`, `submit flag{...}`, `base64 -d`, `rot13`). The third flag is hidden in an HTML comment in `index.html`.
 
 ## Files
 

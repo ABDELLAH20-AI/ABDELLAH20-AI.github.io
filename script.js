@@ -17,11 +17,11 @@ document.getElementById("year").textContent = new Date().getFullYear();
 
 /* ---------- Boot screen ---------- */
 const bootLines = [
-  "[ OK ] Initialising secure shell...",
+  "[ OK ] Connecting to the cloud...",
   "[ OK ] Loading profile: " + CONFIG.name.toLowerCase(),
-  "[ OK ] Decrypting portfolio data...",
+  "[ OK ] Spinning up containers...",
   "[ OK ] Mounting /engineering /projects /ppp",
-  "[ OK ] Access granted. Welcome.",
+  "[ OK ] Deployment complete. Welcome.",
 ];
 const boot = document.getElementById("boot");
 const bootText = document.getElementById("boot-text");
@@ -57,31 +57,52 @@ function typeLoop() {
 }
 typeLoop();
 
-/* ---------- Matrix rain ---------- */
+/* ---------- Drifting clouds ---------- */
 const canvas = document.getElementById("matrix");
 const ctx = canvas.getContext("2d");
-const chars = "01アイウエオカキクケコ$#@%&*<>/\\{}[]ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-let drops = [];
-const fontSize = 16;
-let rainColor = "#33ff66";
+let rainColor = "#ffffff"; // kept for the theme command
+let rainOn = true;
+let clouds = [];
+function makeCloud(w) {
+  // draw one fluffy cloud once on its own small canvas
+  const c = document.createElement("canvas");
+  const h = w * 0.85, top = w * 0.08, span = w * 0.55;
+  c.width = w; c.height = h;
+  const g = c.getContext("2d");
+  g.fillStyle = "rgba(255,255,255,0.92)";
+  g.shadowColor = "rgba(120,170,220,0.35)"; g.shadowBlur = w * 0.06; g.shadowOffsetY = w * 0.02;
+  const puffs = [[0.25,0.62,0.18],[0.42,0.45,0.24],[0.62,0.5,0.2],[0.78,0.64,0.15],[0.5,0.68,0.22]];
+  g.beginPath();
+  puffs.forEach(([x, y, r]) => { const cy = top + y * span; g.moveTo(x * w + r * w, cy); g.arc(x * w, cy, r * w, 0, Math.PI * 2); });
+  g.fill();
+  return c;
+}
 function resize() {
   canvas.width = innerWidth;
   canvas.height = innerHeight;
-  drops = Array(Math.ceil(canvas.width / fontSize)).fill(0).map(() => Math.random() * -50);
+  const n = Math.max(5, Math.round(innerWidth / 220));
+  clouds = Array.from({ length: n }, (_, i) => {
+    const w = 140 + Math.random() * 220;
+    return { img: makeCloud(w), x: Math.random() * innerWidth, y: Math.random() * innerHeight * 0.9,
+             v: 0.08 + Math.random() * 0.22, a: 0.55 + Math.random() * 0.45 };
+  });
 }
 resize();
 addEventListener("resize", resize);
 function rain() {
-  ctx.fillStyle = "rgba(5, 8, 5, 0.08)";
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = rainColor;
-  ctx.font = fontSize + "px monospace";
-  drops.forEach((y, x) => {
-    ctx.fillText(chars[Math.floor(Math.random() * chars.length)], x * fontSize, y * fontSize);
-    drops[x] = y * fontSize > canvas.height && Math.random() > 0.975 ? 0 : y + 1;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  clouds.forEach(c => {
+    c.x += c.v;
+    if (c.x > canvas.width + 20) { c.x = -c.img.width - 20; c.y = Math.random() * canvas.height * 0.9; }
+    ctx.globalAlpha = c.a;
+    ctx.drawImage(c.img, c.x, c.y);
   });
+  ctx.globalAlpha = 1;
 }
-if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => rainOn && rain(), 55);
+rain();
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  (function loop() { if (rainOn) rain(); requestAnimationFrame(loop); })();
+}
 
 /* ---------- Mobile menu ---------- */
 const nav = document.getElementById("nav");
@@ -111,7 +132,6 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, v); } catch {} },
 };
 const cmdHistory = [];
-let rainOn = true;
 
 function sectionText(id) {
   const el = document.getElementById(id);
@@ -144,7 +164,7 @@ const commands = {
     "General:   help, whoami, ls, cd <dir>, cat <file>, pwd, clear, history, echo, date\n" +
     "Portfolio: hire, contact, skills, projects, cv, slides, neofetch\n" +
     "Hacking:   nmap [host], ping [host], hack, ctf, submit <flag>, base64 -d <text>, rot13 <text>\n" +
-    "Fun:       matrix (toggle rain), theme <green|amber|cyan>, sudo, exit\n" +
+    "Fun:       clouds (toggle), theme <sky|sunset|mint>, sudo, exit\n" +
     "Tip: use the up/down arrows for history and Tab to autocomplete."),
   whoami: (a, t) => t.print(`${CONFIG.name.toLowerCase()}: ${CONFIG.roles[0]}, ${CONFIG.roles[1].toLowerCase()}.`),
   pwd: (a, t) => t.print("/home/abdellah" + (t.cwd ? "/" + t.cwd : "")),
@@ -190,7 +210,7 @@ const commands = {
   neofetch: (a, t) => t.print(
     "   ___     abdellah@enseeiht\n" +
     "  /   \\    -----------------\n" +
-    " | 0 0 |   OS: AbdellahOS 3.0 (cloud edition)\n" +
+    " | 0 0 |   OS: AbdellahOS 4.0 (sky edition)\n" +
     " |  ^  |   School: ENSEEIHT, Toulouse INP\n" +
     " | '-' |   Major: CS & Telecom, networks\n" +
     "           Prev: CPGE Al Qalam\n" +
@@ -243,11 +263,11 @@ const commands = {
     try { t.print(m ? atob(m[1].trim()) : btoa(a)); } catch { t.print("base64: invalid input", "err"); }
   },
   rot13: (a, t) => t.print(a.replace(/[a-z]/gi, c => String.fromCharCode((c <= "Z" ? 90 : 122) >= (c = c.charCodeAt(0) + 13) ? c : c - 26))),
-  matrix: (a, t) => { rainOn = !rainOn; canvas.style.display = rainOn ? "" : "none"; t.print(`matrix rain ${rainOn ? "on" : "off"}`); },
+  clouds: (a, t) => { rainOn = !rainOn; canvas.style.display = rainOn ? "" : "none"; t.print(`clouds ${rainOn ? "on" : "off"}`); },
   theme: (a, t) => {
-    const themes = { green: ["#33ff66", "#1f9e44"], amber: ["#ffb000", "#a87400"], cyan: ["#29e0ff", "#1a8fa6"] };
+    const themes = { sky: ["#1e88e5", "#a9cdee"], sunset: ["#e8710a", "#f3c08f"], mint: ["#00897b", "#93d3c8"] };
     const th = themes[(a || "").toLowerCase()];
-    if (!th) return t.print("usage: theme <green|amber|cyan>", "err");
+    if (!th) return t.print("usage: theme <sky|sunset|mint>", "err");
     document.documentElement.style.setProperty("--green", th[0]);
     document.documentElement.style.setProperty("--green-dim", th[1]);
     rainColor = th[0];
@@ -259,6 +279,7 @@ const commands = {
   rm: (a, t) => t.print(a.includes("-rf") ? "Nope. Not today. 🙂" : "rm: permission denied", "err"),
   ssh: (a, t) => t.print(`ssh: connect to host ${a || "localhost"} port 22: Connection refused (good security!)`, "err"),
 };
+commands.matrix = commands.clouds;
 commands.ll = commands.ls;
 commands.dir = commands.ls;
 commands.man = commands.help;
@@ -386,4 +407,4 @@ if (!reduceMotion) {
 
 /* Restore saved theme */
 const savedTheme = store.get("theme");
-if (savedTheme && savedTheme !== "green") commands.theme(savedTheme, { print() {} });
+if (savedTheme && savedTheme !== "sky") commands.theme(savedTheme, { print() {} });
